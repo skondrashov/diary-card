@@ -293,16 +293,37 @@ rating-row, toggle-row, skill-row, urge-row, .emotion-row { margin: 5px 0; }
 body.light-mode .skill-info-overlay { background: rgba(0,0,0,0.25); }
 @media (min-width: 600px) { .skill-info-overlay { align-items: center; } }
 .skill-info-card {
+  position: relative;
   background: var(--bg-raised);
   border: 1px solid var(--border-light);
   border-radius: var(--radius);
   max-width: 440px;
   width: 100%;
-  padding: 1.1rem 1.25rem 1.25rem;
+  padding: 1.1rem 2.5rem 1.25rem 1.25rem;
   box-shadow: 0 12px 40px rgba(0,0,0,0.5);
   animation: fadeUp 0.2s ease;
 }
 body.light-mode .skill-info-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.skill-info-x {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.skill-info-x:hover { border-color: var(--accent); color: var(--accent); }
 .skill-info-school {
   font-size: 0.65rem;
   font-weight: 600;
@@ -1780,6 +1801,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
 <!-- ─── Skill info popover (what a skill is + similar skills in other schools) ─── -->
 <div class="skill-info-overlay" id="skill-info-overlay">
   <div class="skill-info-card" role="dialog" aria-labelledby="skill-info-title">
+    <button class="skill-info-x" id="skill-info-close" aria-label="Close">&times;</button>
     <div class="skill-info-school" id="skill-info-school"></div>
     <div class="skill-info-title" id="skill-info-title"></div>
     <div class="skill-info-desc" id="skill-info-desc"></div>
@@ -3159,6 +3181,7 @@ customElements.define('urge-row', UrgeRow);
     document.getElementById('skill-info-overlay').addEventListener('click', e => {
       if (e.target.id === 'skill-info-overlay') hideSkillInfo();
     });
+    document.getElementById('skill-info-close').addEventListener('click', hideSkillInfo);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSkillInfo(); });
   }
 
