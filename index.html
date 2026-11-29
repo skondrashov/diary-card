@@ -3296,12 +3296,15 @@ customElements.define('urge-row', UrgeRow);
     document.querySelectorAll('.tracking-label[data-item-key]').forEach(el => {
       el.addEventListener('click', () => showItemCard(el.dataset.itemKey, appItemCtx(lastNDays(HISTORY_DAYS))));
     });
-    document.getElementById('skill-info-overlay').addEventListener('click', e => {
-      if (e.target.id === 'skill-info-overlay') hideSkillInfo();
-    });
-    document.getElementById('skill-info-close').addEventListener('click', hideSkillInfo);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSkillInfo(); });
   }
+
+  // The info card is used before any vault is open (the share view), so its close handlers are
+  // attached at load rather than in initStaticHandlers().
+  document.getElementById('skill-info-overlay').addEventListener('click', e => {
+    if (e.target.id === 'skill-info-overlay') hideSkillInfo();
+  });
+  document.getElementById('skill-info-close').addEventListener('click', hideSkillInfo);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSkillInfo(); });
 
   function showSkillInfo(idx) {
     const s = SKILLS[idx];
