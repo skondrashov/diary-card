@@ -73,6 +73,9 @@ Share payload format (v3): `{ entries, hidden, emotions, parts }` — the vault'
 - `renderEntry()`: Pushes current date's entry values into all web components and static inputs
 - Prefs carry `knownSkillCount`, `knownUrgeCount`, `knownSchemaCount`, `knownCategories` so vocabulary appended after a vault's last save starts hidden there
 - `renderShareDayCard()`: Generates HTML string for one day's read-only share view
+- `buildItems(src)`: The item model shared by the grid and the per-item history: one `{ key, label, section, group, kind, desc, get(entry) }` per visible trackable thing, in card order. Keys are `emotion_<i>`, `part_<i>`, `schema_<i>`, `urge_<i>`, `skill_<i>`, `cat_<id>`. `appItemCtx(dates)` / `shareItemCtx()` pair it with the right entries.
+- `renderGridTable(ctx)`: The classic card as a table, items down the side and days across (`#grid-view` in the app with a range toolbar; the `grid` mode of the share view). Tapping a row label opens `showItemCard()`, tapping a day header goes to that day.
+- `showItemCard(key, ctx)`: The info card plus that item's history (`historyHtml`: weeks × weekdays for the last 90 days or the share's range; `historyStats`: plain counts). Every row label on the card dispatches `row-info`, which lands here.
 - `initStaticHandlers()`: Attaches event listeners once — includes the centralized `field-change` handler
 - `setupShareUnlock()`: Configures the share passphrase form for both `#share=` and `#relay=` flows
 

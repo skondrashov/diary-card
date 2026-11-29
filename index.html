@@ -918,6 +918,106 @@ body.light-mode .skill-info-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
 .share-emotion-toggle:hover { opacity: 1; }
 .share-emotion-toggle.hidden { opacity: 0.25; }
 .share-detail { padding-top: 0.25rem; }
+.tracking-label.tappable { cursor: pointer; }
+.tracking-label.tappable:hover { color: var(--accent); }
+.share-row-label.tappable { cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--border-light); text-underline-offset: 3px; }
+.share-row-label.tappable:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* ─── Grid: items down the side, days across (the classic diary card) ─── */
+.grid-view { display: none; }
+.grid-view.active { display: block; }
+.grid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  padding: 0 0 0.6rem;
+}
+.grid-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.grid-legend i.gc { position: relative; display: inline-flex; align-items: center; justify-content: center; font-style: normal; width: 18px; min-width: 18px; height: 18px; border-radius: 3px; font-size: 0.6rem; }
+.grid-wrap {
+  overflow: auto;
+  max-height: calc(100vh - 230px);
+  min-height: 200px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  -webkit-overflow-scrolling: touch;
+}
+.grid-empty { font-size: 0.8rem; color: var(--text-muted); padding: 1rem 0; text-align: center; }
+.grid-table { border-collapse: separate; border-spacing: 0; font-size: 0.65rem; }
+.grid-table th { font-weight: 500; }
+.grid-table .gl {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg-raised);
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 0 0.5rem;
+  min-width: 120px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid var(--border);
+}
+.grid-table thead th { position: sticky; top: 0; z-index: 3; background: var(--bg-raised); }
+.grid-table thead tr + tr th { top: 1.1rem; }
+.grid-table thead .corner { z-index: 4; }
+.grid-table .gm { color: var(--text-muted); font-size: 0.6rem; text-align: left; padding: 0.25rem 0 0 0.25rem; height: 1.1rem; box-sizing: border-box; }
+.grid-table .gd {
+  width: 26px;
+  min-width: 26px;
+  color: var(--text-muted);
+  padding: 0.1rem 0 0.3rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  line-height: 1.15;
+}
+.grid-table .gd span { display: block; font-size: 0.55rem; opacity: 0.7; }
+.grid-table .gd.today { color: var(--accent); }
+.grid-table .gd:hover { color: var(--text); }
+.grid-table .gsec .gl { color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6rem; font-weight: 600; padding-top: 0.6rem; }
+.grid-table .ggrp .gl { font-size: 0.6rem; padding-top: 0.3rem; }
+.grid-table .gl.item { color: var(--text-secondary); cursor: pointer; }
+.grid-table .gl.item:hover { color: var(--accent); }
+td.gc {
+  width: 26px;
+  min-width: 26px;
+  height: 24px;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--text-secondary);
+  position: relative;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.gc.r { color: #fff; font-weight: 500; }
+.gc.c0 { background: var(--c0); color: var(--text-secondary); }
+.gc.c1 { background: var(--c1); }
+.gc.c2 { background: var(--c2); }
+.gc.c3 { background: var(--c3); }
+.gc.c4 { background: var(--c4); }
+.gc.c5 { background: var(--c5); }
+.gc.on { color: var(--accent); font-weight: 600; }
+.gc.off { color: var(--text-muted); }
+.gc.sk { color: var(--text-secondary); }
+.gc.sk.helped { color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.gc.num { font-variant-numeric: tabular-nums; }
+.gc.acted::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--text); }
+
+/* history of one item inside the info card: weeks down, weekdays across */
+.hist { border-collapse: separate; border-spacing: 2px; margin: 0.7rem 0 0.2rem; font-size: 0.6rem; }
+.hist th { color: var(--text-muted); font-weight: 500; }
+.hist .hm { text-align: right; padding-right: 4px; font-size: 0.55rem; min-width: 26px; }
+.hist td.gc { width: 20px; min-width: 20px; height: 20px; border: none; border-radius: 3px; }
+.hist td.gc.e { background: var(--bg-input); }
+.hist td.gc.out { background: none; }
+.hist-stats { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.4rem; line-height: 1.5; }
 
 /* ─── Info Button & Overlay ─── */
 .info-btn {
@@ -1586,6 +1686,9 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
       <button class="icon-btn" id="cal-btn" title="Calendar">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 1a.5.5 0 01.5.5V2h6v-.5a.5.5 0 011 0V2h1.5A1.5 1.5 0 0115 3.5v10a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 011 13.5v-10A1.5 1.5 0 012.5 2H4v-.5a.5.5 0 01.5-.5zM2 5v8.5a.5.5 0 00.5.5h11a.5.5 0 00.5-.5V5H2z"/></svg>
       </button>
+      <button class="icon-btn" id="grid-btn" title="Grid: items by day">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zM6 1h4v4H6zM11 1h4v4h-4zM1 6h4v4H1zM6 6h4v4H6zM11 6h4v4h-4zM1 11h4v4H1zM6 11h4v4H6zM11 11h4v4h-4z"/></svg>
+      </button>
       <button class="icon-btn" id="theme-btn" title="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 13V2a6 6 0 010 12z"/></svg>
       </button>
@@ -1637,7 +1740,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
       <div class="section-header">Daily <button class="section-edit" data-wizard-step="categories">edit</button></div>
       <div class="category-section" id="cat-sleep">
         <div class="tracking-row">
-          <div class="tracking-label">Sleep<div class="tracking-sub">last night</div></div>
+          <div class="tracking-label tappable" data-item-key="cat_sleep">Sleep<div class="tracking-sub">last night</div></div>
           <div class="tracking-input-group">
             <input type="number" class="tracking-input" id="sleep-hours" min="0" max="24" step="0.5" placeholder="hrs">
             <rating-row label="" field="sleepQuality" max="5" type="intensity" small></rating-row>
@@ -1656,7 +1759,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
         <div class="skills-school-label" id="basics-label">Basics</div>
         <div class="category-section" id="cat-exercise">
           <div class="tracking-row">
-            <div class="tracking-label">Exercise</div>
+            <div class="tracking-label tappable" data-item-key="cat_exercise">Exercise</div>
             <div class="tracking-input-group">
               <input type="number" class="tracking-input" id="exercise-mins" min="0" max="999" step="5" placeholder="min">
               <input type="text" class="tracking-text" id="exercise-type" placeholder="what'd you do?">
@@ -1666,7 +1769,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
         <div class="category-section" id="cat-meals">
           <div class="meals-section">
             <div class="tracking-row">
-              <div class="tracking-label">Meals</div>
+              <div class="tracking-label tappable" data-item-key="cat_meals">Meals</div>
               <button class="add-meal-btn" id="add-meal">+ add</button>
             </div>
             <div id="meals-list"></div>
@@ -1691,6 +1794,18 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
       <button id="next-month">&#9654;</button>
     </div>
     <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- ─── Grid View: every item across the chosen range ─── -->
+  <div class="grid-view" id="grid-view">
+    <div class="share-toolbar" id="grid-toolbar">
+      <button data-grid-range="14">2 weeks</button>
+      <button data-grid-range="30">1 month</button>
+      <button data-grid-range="90">3 months</button>
+      <button data-grid-range="checkpoint" id="grid-range-checkpoint">since checkpoint</button>
+    </div>
+    <div class="grid-legend" id="grid-legend"></div>
+    <div id="grid-body"></div>
   </div>
 
   <!-- ─── Share (read-only) View ─── -->
@@ -1805,6 +1920,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
     <div class="skill-info-school" id="skill-info-school"></div>
     <div class="skill-info-title" id="skill-info-title"></div>
     <div class="skill-info-desc" id="skill-info-desc"></div>
+    <div class="skill-info-history" id="skill-info-history"></div>
     <div class="skill-info-similar" id="skill-info-similar"></div>
   </div>
 </div>
@@ -1863,7 +1979,7 @@ class RatingRow extends HTMLElement {
     });
     // With an `info` attribute the label is tappable and asks the app to explain this row.
     const label = this.shadowRoot.querySelector('.label');
-    if (label && this.hasAttribute('info')) {
+    if (label) {
       label.addEventListener('click', () => {
         this.dispatchEvent(new CustomEvent('row-info', {
           bubbles: true, composed: true,
@@ -1899,7 +2015,7 @@ class RatingRow extends HTMLElement {
 :host{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;gap:0.5rem}
 :host([small]){padding:0;justify-content:flex-start}
 .label{font-size:0.85rem;color:var(--text-secondary);flex-shrink:0;min-width:90px}
-:host([info]) .label{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.label{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nowrap{white-space:nowrap}
 .info-dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-light);font-size:0.55rem;line-height:1;color:var(--text-muted);flex-shrink:0;margin-left:5px;vertical-align:1px}
 .label:hover .info-dot{border-color:var(--accent);color:var(--accent)}
@@ -1955,14 +2071,12 @@ class ToggleRow extends HTMLElement {
         detail: { field: this.getAttribute('field'), value: this._value }
       }));
     });
-    if (this.hasAttribute('info')) {
-      this.shadowRoot.querySelector('.label').addEventListener('click', () => {
-        this.dispatchEvent(new CustomEvent('row-info', {
-          bubbles: true, composed: true,
-          detail: { field: this.getAttribute('field') }
-        }));
-      });
-    }
+    this.shadowRoot.querySelector('.label').addEventListener('click', () => {
+      this.dispatchEvent(new CustomEvent('row-info', {
+        bubbles: true, composed: true,
+        detail: { field: this.getAttribute('field') }
+      }));
+    });
   }
 
   attributeChangedCallback(name) {
@@ -1985,7 +2099,7 @@ class ToggleRow extends HTMLElement {
     this.shadowRoot.innerHTML = `<style>
 :host{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0;gap:0.5rem}
 .label{font-size:0.85rem;color:var(--text-secondary)}
-:host([info]) .label{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.label{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nowrap{white-space:nowrap}
 .info-dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:1px solid var(--border-light);font-size:0.55rem;line-height:1;color:var(--text-muted);flex-shrink:0;margin-left:5px;vertical-align:1px}
 .label:hover .info-dot{border-color:var(--accent);color:var(--accent)}
@@ -2149,6 +2263,12 @@ class UrgeRow extends HTMLElement {
       this._update();
       this._dispatch(this.getAttribute('action'), this._acted);
     });
+    this.shadowRoot.querySelector('.label').addEventListener('click', () => {
+      this.dispatchEvent(new CustomEvent('row-info', {
+        bubbles: true, composed: true,
+        detail: { field: this.getAttribute('field') }
+      }));
+    });
   }
 
   get value() { return this._value; }
@@ -2171,7 +2291,7 @@ class UrgeRow extends HTMLElement {
     this.shadowRoot.innerHTML = `<style>
 :host{display:block;padding:0.4rem 0}
 .grid{display:grid;grid-template-columns:1fr auto auto;gap:0.3rem 0.5rem;align-items:center}
-.label{font-size:0.85rem;color:var(--text-secondary);min-width:0}
+.label{font-size:0.85rem;color:var(--text-secondary);min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cap{font-size:0.65rem;color:var(--text-muted);text-align:right;white-space:nowrap}
 .pills{display:flex;gap:4px}
 .pill{width:32px;height:28px;border-radius:var(--radius-pill,20px);border:1px solid var(--border);background:var(--bg-input);color:var(--text-muted);font-size:0.75rem;font-weight:500;cursor:pointer;transition:all var(--transition,0.2s ease);display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -3170,13 +3290,11 @@ customElements.define('urge-row', UrgeRow);
     });
 
     document.addEventListener('row-info', e => {
-      const f = String(e.detail.field);
-      if (f.startsWith('skill_')) showSkillInfo(parseInt(f.slice(6)));
-      else if (f.startsWith('schema_')) showSchemaInfo(parseInt(f.slice(7)));
-      else {
-        const cat = CATEGORIES.find(c => c.field === f);
-        if (cat) showInfoCard(cat.section === 'daily' ? 'Daily' : 'Basics', cat.label, cat.desc);
-      }
+      const key = itemKeyForField(String(e.detail.field));
+      if (key) showItemCard(key, appItemCtx(lastNDays(HISTORY_DAYS)));
+    });
+    document.querySelectorAll('.tracking-label[data-item-key]').forEach(el => {
+      el.addEventListener('click', () => showItemCard(el.dataset.itemKey, appItemCtx(lastNDays(HISTORY_DAYS))));
     });
     document.getElementById('skill-info-overlay').addEventListener('click', e => {
       if (e.target.id === 'skill-info-overlay') hideSkillInfo();
@@ -3199,10 +3317,11 @@ customElements.define('urge-row', UrgeRow);
   }
 
   // The info popover: a kicker line (school · group), title, description, and optional similar skills.
-  function showInfoCard(kicker, title, desc, similar) {
+  function showInfoCard(kicker, title, desc, similar, historyHtml) {
     document.getElementById('skill-info-school').textContent = kicker || '';
     document.getElementById('skill-info-title').textContent = title;
     document.getElementById('skill-info-desc').textContent = desc || '';
+    document.getElementById('skill-info-history').innerHTML = historyHtml || '';
     const sim = document.getElementById('skill-info-similar');
     sim.innerHTML = '';
     if (similar && similar.length) {
@@ -3452,6 +3571,8 @@ customElements.define('urge-row', UrgeRow);
     calYear = currentDate.getFullYear();
     calMonth = currentDate.getMonth();
     document.getElementById('entry-view').classList.remove('active');
+    document.getElementById('grid-view').classList.remove('active', 'view-fade');
+    document.getElementById('grid-btn').classList.remove('active');
     document.getElementById('calendar-view').classList.add('active', 'view-fade');
     document.getElementById('cal-btn').classList.add('active');
     renderCalendar();
@@ -3459,10 +3580,57 @@ customElements.define('urge-row', UrgeRow);
 
   function showEntry() {
     document.getElementById('calendar-view').classList.remove('active', 'view-fade');
-    document.getElementById('entry-view').classList.add('active', 'view-fade');
+    document.getElementById('grid-view').classList.remove('active', 'view-fade');
     document.getElementById('cal-btn').classList.remove('active');
+    document.getElementById('grid-btn').classList.remove('active');
+    document.getElementById('entry-view').classList.add('active', 'view-fade');
     renderEntry();
   }
+
+  // ─── Grid view ───
+  let gridRange = 30; // days, or 'checkpoint'
+  function gridDates() {
+    if (gridRange === 'checkpoint' && /^\d{4}-\d{2}-\d{2}$/.test(sessionDate || '')) {
+      const today = dateKey(new Date());
+      return sessionDate <= today ? dateSpan(sessionDate, today) : lastNDays(30);
+    }
+    return lastNDays(typeof gridRange === 'number' ? gridRange : 30);
+  }
+  function renderGrid() {
+    document.getElementById('grid-range-checkpoint').style.display = sessionDate ? '' : 'none';
+    if (gridRange === 'checkpoint' && !sessionDate) gridRange = 30;
+    document.querySelectorAll('#grid-toolbar button').forEach(b => b.classList.toggle('active', b.dataset.gridRange === String(gridRange)));
+    document.getElementById('grid-legend').outerHTML = gridLegendHtml().replace('class="grid-legend"', 'class="grid-legend" id="grid-legend"');
+    const body = document.getElementById('grid-body');
+    body.innerHTML = renderGridTable({ ...appItemCtx(gridDates()), todayKey: dateKey(new Date()) });
+    const wrap = body.querySelector('.grid-wrap');
+    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+    body.querySelectorAll('[data-grid-item]').forEach(th => {
+      th.addEventListener('click', () => showItemCard(th.dataset.gridItem, appItemCtx(lastNDays(HISTORY_DAYS))));
+    });
+    body.querySelectorAll('[data-grid-day]').forEach(th => {
+      th.addEventListener('click', () => { currentDate = new Date(th.dataset.gridDay + 'T00:00:00'); showEntry(); });
+    });
+  }
+  function showGrid() {
+    document.getElementById('entry-view').classList.remove('active');
+    document.getElementById('calendar-view').classList.remove('active', 'view-fade');
+    document.getElementById('cal-btn').classList.remove('active');
+    document.getElementById('grid-view').classList.add('active', 'view-fade');
+    document.getElementById('grid-btn').classList.add('active');
+    renderGrid();
+  }
+  document.querySelectorAll('#grid-toolbar button').forEach(b => {
+    b.addEventListener('click', () => {
+      const r = b.dataset.gridRange;
+      gridRange = r === 'checkpoint' ? 'checkpoint' : parseInt(r);
+      renderGrid();
+    });
+  });
+  document.getElementById('grid-btn').addEventListener('click', () => {
+    if (document.getElementById('grid-view').classList.contains('active')) showEntry();
+    else showGrid();
+  });
 
   // ─── Events ───
   document.getElementById('cal-btn').addEventListener('click', () => {
@@ -3514,6 +3682,10 @@ customElements.define('urge-row', UrgeRow);
     if (e.key === 'c') {
       if (document.getElementById('calendar-view').classList.contains('active')) showEntry();
       else showCalendar();
+    }
+    if (e.key === 'g') {
+      if (document.getElementById('grid-view').classList.contains('active')) showEntry();
+      else showGrid();
     }
     if (e.key === 't') document.getElementById('theme-btn').click();
   });
@@ -3818,16 +3990,238 @@ customElements.define('urge-row', UrgeRow);
   let _shareMode = 'calendar';
   let _shareSelectedDay = null;
 
-  function shareRow(label, value) {
-    return `<div class="share-row"><span class="share-row-label">${label}</span><span class="share-row-value">${value}</span></div>`;
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  // ─── Item model ───
+  // One row per trackable thing, in card order, for the grid and the per-item history. `get(entry)`
+  // returns null when the item has no value that day. Keys: emotion_<i>, part_<i>, schema_<i>,
+  // urge_<i>, skill_<i>, cat_<id>. Hidden items are left out, the same as on the card and in shares.
+  const HISTORY_DAYS = 90;
+
+  function catItem(cat, section, group) {
+    const base = { key: 'cat_' + cat.id, label: cat.label, section, group, desc: cat.desc };
+    if (cat.id === 'sleep') return { ...base, kind: 'sleep', get: e => (e.sleepHours == null && e.sleepQuality == null) ? null : { hours: e.sleepHours ?? null, quality: e.sleepQuality ?? null } };
+    if (cat.id === 'exercise') return { ...base, kind: 'number', unit: 'min', get: e => e.exerciseMins ?? null };
+    if (cat.id === 'meals') return { ...base, kind: 'number', unit: 'meals', get: e => (e.meals && e.meals.filter(m => m).length) || null };
+    return { ...base, kind: cat.type, get: e => e[cat.field] ?? null };
   }
 
-  function shareToggleRow(label, on) {
-    return `<div class="share-row"><span class="share-row-label">${label}</span><span class="share-row-value${on ? ' on' : ''}">${on ? 'yes' : 'no'}</span></div>`;
+  function buildItems(src) {
+    const H = src.hidden || {};
+    const hid = k => H[k] || [];
+    const items = [];
+    normalizeSectionOrder(src.sectionOrder).forEach(sec => {
+      switch (sec) {
+        case 'emotions':
+          emotionDisplayOrder(src.emotions).forEach(i => {
+            const name = src.emotions[i];
+            if (hid('emotions').includes(name) || (src.extraHiddenEmotions && src.extraHiddenEmotions.has(name))) return;
+            items.push({ key: 'emotion_' + i, label: name, section: 'Emotions', kind: 'rating', get: e => e['emotion_' + i] ?? null });
+          });
+          break;
+        case 'parts':
+          (src.parts || []).forEach((name, i) => {
+            if (hid('parts').includes(name)) return;
+            items.push({ key: 'part_' + i, label: name, section: 'Parts', kind: 'rating', get: e => e['part_' + i] ?? null });
+          });
+          break;
+        case 'schemas':
+          SCHEMA_GROUPS.forEach(g => g.indices.forEach(i => {
+            if (hid('schemas').includes(i)) return;
+            items.push({ key: 'schema_' + i, label: SCHEMAS[i].label, section: 'Schemas & modes', group: g.label, kind: 'rating', desc: SCHEMAS[i].desc, get: e => e['schema_' + i] ?? null });
+          }));
+          break;
+        case 'urges':
+          URGE_GROUPS.forEach(g => g.indices.forEach(i => {
+            if (hid('urges').includes(i)) return;
+            const act = URGES[i].action;
+            items.push({ key: 'urge_' + i, label: URGES[i].label, section: 'Urges', group: g.label, kind: 'urge',
+              get: e => (e['urge_' + i] == null && e[act] == null) ? null : { v: e['urge_' + i] ?? null, acted: e[act] ?? null } });
+          }));
+          break;
+        case 'daily':
+          dailyCategories().forEach(cat => { if (!hid('categories').includes(cat.id)) items.push(catItem(cat, 'Daily')); });
+          break;
+        case 'skills':
+          CATEGORIES.filter(c => c.section === 'basics' && !hid('categories').includes(c.id)).forEach(cat => items.push(catItem(cat, 'Skills', 'Basics')));
+          SKILL_CATALOG.forEach(sc => sc.groups.forEach(g => g.indices.forEach(i => {
+            if (hid('skills').includes(i)) return;
+            items.push({ key: 'skill_' + i, label: SKILLS[i].label, section: 'Skills', group: sc.label + ' \u00b7 ' + g.label, kind: 'skill', desc: SKILLS[i].desc, similar: SKILLS[i].similar, get: e => e['skill_' + i] ?? null });
+          })));
+          break;
+      }
+    });
+    return items;
   }
 
-  function shareRatingRow(label, value, max, colorVar) {
-    return `<div class="share-row"><span class="share-row-label">${label}</span>${ratingBar(value, max, colorVar)}<span class="share-row-value">${value}/${max}</span></div>`;
+  function itemKeyForField(f) {
+    if (/^(skill|schema|emotion|part|urge)_\d+$/.test(f)) return f;
+    const cat = CATEGORIES.find(c => c.field === f);
+    return cat ? 'cat_' + cat.id : null;
+  }
+
+  function dateSpan(fromKey, toKey) {
+    const out = [];
+    const cur = new Date(fromKey + 'T00:00:00'), end = new Date(toKey + 'T00:00:00');
+    while (cur <= end) { out.push(dateKey(cur)); cur.setDate(cur.getDate() + 1); }
+    return out;
+  }
+  function lastNDays(n) {
+    const end = new Date(); end.setHours(0, 0, 0, 0);
+    const start = new Date(end); start.setDate(start.getDate() - (n - 1));
+    return dateSpan(dateKey(start), dateKey(end));
+  }
+
+  // ctx = { entries, items, dates }: the app's own vault, or the decrypted share
+  function appItemCtx(dates) {
+    return { entries, dates, items: buildItems({
+      emotions: prefs.emotions, parts: prefs.parts, sectionOrder: prefs.sectionOrder,
+      hidden: { emotions: prefs.hiddenEmotions, parts: prefs.hiddenParts, schemas: prefs.hiddenSchemas, urges: prefs.hiddenUrges, categories: prefs.hiddenCategories, skills: prefs.hiddenSkills }
+    }) };
+  }
+  function shareItemCtx() {
+    const keys = Object.keys(_shareEntries).sort();
+    return { entries: _shareEntries, dates: dateSpan(keys[0], keys[keys.length - 1]), items: buildItems({
+      emotions: _shareEmotions, parts: _shareParts, hidden: _shareHidden, extraHiddenEmotions: _shareHiddenEmotions, sectionOrder: null
+    }) };
+  }
+
+  // One cell. `extra` adds classes (the history uses ' s').
+  function gridCellHtml(item, entry, extra) {
+    const v = entry ? item.get(entry) : null;
+    if (v == null) return `<td class="gc e${extra || ''}"></td>`;
+    const cls = ['gc']; let text = '';
+    switch (item.kind) {
+      case 'rating': cls.push('r', 'c' + v); text = v; break;
+      case 'urge':
+        if (v.v != null) { cls.push('r', 'c' + v.v); text = v.v; }
+        else { cls.push(v.acted ? 'on' : 'off'); text = v.acted ? '\u2713' : '\u2013'; }
+        if (v.acted) cls.push('acted');
+        break;
+      case 'toggle': cls.push(v ? 'on' : 'off'); text = v ? '\u2713' : '\u2013'; break;
+      case 'skill': cls.push('sk'); if (v % 2) cls.push('helped'); text = ['a', 't', 'u', '\u2713'][Math.floor(v / 2)]; break;
+      case 'sleep': cls.push('num'); if (v.quality != null) cls.push('r', 'c' + v.quality); text = v.hours != null ? v.hours : '\u00b7'; break;
+      case 'number': cls.push('num'); text = v; break;
+    }
+    return `<td class="${cls.join(' ')}${extra || ''}">${text}</td>`;
+  }
+
+  function gridLegendHtml() {
+    return '<div class="grid-legend">' +
+      '<span>' + [0, 1, 2, 3, 4, 5].map(n => `<i class="gc r c${n}">${n}</i>`).join('') + '</span>' +
+      '<span><i class="gc on">\u2713</i> yes</span><span><i class="gc off">\u2013</i> no</span>' +
+      '<span><i class="gc r c3 acted">3</i> acted on the urge</span>' +
+      '<span><i class="gc sk">a</i> aware</span><span><i class="gc sk">t</i> tried</span><span><i class="gc sk">u</i> used</span><span><i class="gc sk">\u2713</i> automatic</span>' +
+      '<span><i class="gc sk helped">u</i> helped</span>' +
+      '</div>';
+  }
+
+  // The classic card: items down the side, days across. Only items with a value in range get a row.
+  function renderGridTable(ctx) {
+    const { entries: ents, items, dates } = ctx;
+    const present = items.filter(it => dates.some(k => ents[k] && it.get(ents[k]) != null));
+    if (!present.length) return '<div class="grid-empty">Nothing recorded in this range.</div>';
+    const dOf = k => new Date(k + 'T00:00:00');
+    let months = '';
+    for (let i = 0; i < dates.length;) {
+      const m = dOf(dates[i]).getMonth();
+      let j = i; while (j < dates.length && dOf(dates[j]).getMonth() === m) j++;
+      months += `<th class="gm" colspan="${j - i}">${j - i >= 2 ? MONTHS[m].slice(0, 3) : ''}</th>`;
+      i = j;
+    }
+    const days = dates.map(k => {
+      const d = dOf(k);
+      return `<th class="gd${k === ctx.todayKey ? ' today' : ''}" data-grid-day="${k}"><span>${'SMTWTFS'[d.getDay()]}</span>${d.getDate()}</th>`;
+    }).join('');
+    let html = `<div class="grid-wrap"><table class="grid-table"><thead><tr><th class="gl corner"></th>${months}</tr><tr><th class="gl corner"></th>${days}</tr></thead><tbody>`;
+    let lastSection = null, lastGroup = null;
+    present.forEach(it => {
+      if (it.section !== lastSection) {
+        html += `<tr class="gsec"><th class="gl">${esc(it.section)}</th><td colspan="${dates.length}"></td></tr>`;
+        lastSection = it.section; lastGroup = null;
+      }
+      if (it.group !== lastGroup) {
+        if (it.group) html += `<tr class="ggrp"><th class="gl">${esc(it.group)}</th><td colspan="${dates.length}"></td></tr>`;
+        lastGroup = it.group;
+      }
+      html += `<tr><th class="gl item" data-grid-item="${esc(it.key)}" title="${esc(it.label)}">${esc(it.label)}</th>${dates.map(k => gridCellHtml(it, ents[k])).join('')}</tr>`;
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  // One item over time: weeks down, Monday to Sunday across, plus plain counts.
+  function historyHtml(item, ents, dates) {
+    const first = new Date(dates[0] + 'T00:00:00'), last = new Date(dates[dates.length - 1] + 'T00:00:00');
+    const start = new Date(first); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    const end = new Date(last); end.setDate(end.getDate() + (6 - (last.getDay() + 6) % 7));
+    const inRange = new Set(dates);
+    let rows = '';
+    for (const cur = new Date(start); cur <= end;) {
+      let cells = '', month = '';
+      for (let d = 0; d < 7; d++) {
+        const k = dateKey(cur);
+        if (!month && (cur.getDate() === 1 || cur.getTime() === start.getTime())) month = MONTHS[cur.getMonth()].slice(0, 3);
+        cells += inRange.has(k) ? gridCellHtml(item, ents[k], ' s') : '<td class="gc s out"></td>';
+        cur.setDate(cur.getDate() + 1);
+      }
+      rows += `<tr><th class="hm">${month}</th>${cells}</tr>`;
+    }
+    return `<table class="hist"><thead><tr><th></th>${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function historyStats(item, ents, dates) {
+    const vals = dates.map(k => ents[k] ? item.get(ents[k]) : null).filter(v => v != null);
+    const n = vals.length, days = dates.length;
+    const span = `${days} days`;
+    if (!n) return `Nothing recorded in the last ${span}.`;
+    const avg = a => (a.reduce((t, x) => t + x, 0) / a.length).toFixed(1);
+    const plural = (c, w) => `${c} ${w}${c === 1 ? '' : 's'}`;
+    switch (item.kind) {
+      case 'rating': return `Rated on ${n} of ${span}, average ${avg(vals)}.`;
+      case 'urge': {
+        const r = vals.filter(v => v.v != null).map(v => v.v);
+        const yes = vals.filter(v => v.acted === true).length, no = vals.filter(v => v.acted === false).length;
+        return (r.length ? `Rated on ${r.length} of ${span}, average ${avg(r)}. ` : '') + `Acted on it ${plural(yes, 'day')}` + (no ? `, didn\u2019t on ${no}.` : '.');
+      }
+      case 'toggle': { const y = vals.filter(Boolean).length; return `Yes on ${y}, no on ${n - y}, of ${span}.`; }
+      case 'skill': {
+        const used = vals.filter(v => Math.floor(v / 2) >= 2).length, helped = vals.filter(v => v % 2 === 1).length;
+        return `Logged on ${n} of ${span}. Used or automatic on ${used}, helped on ${helped}.`;
+      }
+      case 'sleep': {
+        const h = vals.filter(v => v.hours != null).map(v => v.hours), q = vals.filter(v => v.quality != null).map(v => v.quality);
+        return [h.length ? `Average ${avg(h)} hrs over ${plural(h.length, 'night')}` : '', q.length ? `quality ${avg(q)}` : ''].filter(Boolean).join(', ') + '.';
+      }
+      case 'number':
+        return item.unit === 'min'
+          ? `Logged on ${n} of ${span}, ${vals.reduce((t, x) => t + x, 0)} min in total, ${avg(vals)} on those days.`
+          : `Logged on ${n} of ${span}, ${avg(vals)} ${item.unit} on those days.`;
+    }
+    return '';
+  }
+
+  function showItemCard(key, ctx) {
+    const item = ctx.items.find(it => it.key === key);
+    if (!item) return;
+    const kicker = item.section + (item.group ? ' \u00b7 ' + item.group : '');
+    const hist = `<div class="hist-wrap">${historyHtml(item, ctx.entries, ctx.dates)}</div><div class="hist-stats">${historyStats(item, ctx.entries, ctx.dates)}</div>`;
+    showInfoCard(kicker, item.label, item.desc, item.similar, hist);
+  }
+
+  function shareLabel(label, key) {
+    return key ? `<span class="share-row-label tappable" data-grid-item="${esc(key)}">${label}</span>` : `<span class="share-row-label">${label}</span>`;
+  }
+
+  function shareRow(label, value, key) {
+    return `<div class="share-row">${shareLabel(label, key)}<span class="share-row-value">${value}</span></div>`;
+  }
+
+  function shareToggleRow(label, on, key) {
+    return `<div class="share-row">${shareLabel(label, key)}<span class="share-row-value${on ? ' on' : ''}">${on ? 'yes' : 'no'}</span></div>`;
+  }
+
+  function shareRatingRow(label, value, max, colorVar, key) {
+    return `<div class="share-row">${shareLabel(label, key)}${ratingBar(value, max, colorVar)}<span class="share-row-value">${value}/${max}</span></div>`;
   }
 
   function renderShareDayCard(entry, key) {
@@ -3841,7 +4235,7 @@ customElements.define('urge-row', UrgeRow);
       html += '<div class="share-section-label">Emotions</div>';
       emotionOrder.forEach(i => {
         const v = entry['emotion_' + i];
-        html += shareRatingRow(_shareEmotions[i], v, 5, '--c' + v);
+        html += shareRatingRow(_shareEmotions[i], v, 5, '--c' + v, 'emotion_' + i);
       });
     }
 
@@ -3849,7 +4243,7 @@ customElements.define('urge-row', UrgeRow);
     const partRows = _shareParts.map((_, i) => i).filter(i => entry['part_' + i] != null && !hiddenParts.includes(_shareParts[i]));
     if (partRows.length) {
       html += '<div class="share-section-label">Parts</div>';
-      partRows.forEach(i => { html += shareRatingRow(_shareParts[i], entry['part_' + i], 5, '--c' + entry['part_' + i]); });
+      partRows.forEach(i => { html += shareRatingRow(_shareParts[i], entry['part_' + i], 5, '--c' + entry['part_' + i], 'part_' + i); });
     }
 
     const hiddenSchemas = _shareHidden.schemas || [];
@@ -3860,7 +4254,7 @@ customElements.define('urge-row', UrgeRow);
         const rows = g.indices.filter(schemaShown);
         if (!rows.length) return;
         html += `<div class="share-sub-label">${g.label}</div>`;
-        rows.forEach(i => { html += shareRatingRow(SCHEMAS[i].label, entry['schema_' + i], 5, '--c' + entry['schema_' + i]); });
+        rows.forEach(i => { html += shareRatingRow(SCHEMAS[i].label, entry['schema_' + i], 5, '--c' + entry['schema_' + i], 'schema_' + i); });
       });
     }
 
@@ -3875,15 +4269,15 @@ customElements.define('urge-row', UrgeRow);
         const v = entry['urge_' + i], acted = entry[URGES[i].action];
         const tag = acted == null ? '' : `<span class="share-acted${acted ? ' on' : ''}">${acted ? 'acted' : 'didn\u2019t act'}</span>`;
         html += v != null
-          ? `<div class="share-row"><span class="share-row-label">${URGES[i].label}</span>${ratingBar(v, 5, '--c' + v)}<span class="share-row-value">${v}/5</span>${tag}</div>`
-          : `<div class="share-row"><span class="share-row-label">${URGES[i].label}</span><span class="share-row-value">${tag}</span></div>`;
+          ? `<div class="share-row">${shareLabel(URGES[i].label, 'urge_' + i)}${ratingBar(v, 5, '--c' + v)}<span class="share-row-value">${v}/5</span>${tag}</div>`
+          : `<div class="share-row">${shareLabel(URGES[i].label, 'urge_' + i)}<span class="share-row-value">${tag}</span></div>`;
       });
     }
 
     const hiddenCats = _shareHidden.categories || [];
     const catShown = c => !hiddenCats.includes(c.id);
     const answered = section => CATEGORIES.filter(c => c.section === section && c.type !== 'complex' && catShown(c) && entry[c.field] != null);
-    const catRow = cat => cat.type === 'rating' ? shareRatingRow(cat.label, entry[cat.field], 5, '--c' + entry[cat.field]) : shareToggleRow(cat.label, entry[cat.field]);
+    const catRow = cat => cat.type === 'rating' ? shareRatingRow(cat.label, entry[cat.field], 5, '--c' + entry[cat.field], 'cat_' + cat.id) : shareToggleRow(cat.label, entry[cat.field], 'cat_' + cat.id);
 
     const dailyRows = answered('daily');
     const hasSleep = entry.sleepHours != null || entry.sleepQuality != null;
@@ -3891,7 +4285,7 @@ customElements.define('urge-row', UrgeRow);
       html += '<div class="share-section-label">Daily</div>';
       dailyCategories().forEach(cat => {
         if (cat.id === 'sleep') {
-          if (hasSleep) html += shareRow('Sleep (last night)', `${entry.sleepHours != null ? entry.sleepHours + ' hrs' : ''}${entry.sleepQuality != null ? ` (quality ${entry.sleepQuality}/5)` : ''}`.trim());
+          if (hasSleep) html += shareRow('Sleep (last night)', `${entry.sleepHours != null ? entry.sleepHours + ' hrs' : ''}${entry.sleepQuality != null ? ` (quality ${entry.sleepQuality}/5)` : ''}`.trim(), 'cat_sleep');
         } else if (dailyRows.includes(cat)) html += catRow(cat);
       });
     }
@@ -3906,10 +4300,10 @@ customElements.define('urge-row', UrgeRow);
       html += '<div class="share-section-label">Skills</div>';
       if (anyBasics) {
         html += '<div class="share-sub-label">Basics</div>';
-        if (hasExercise) html += shareRow('Exercise', `${entry.exerciseMins} min${entry.exerciseType ? `, ${entry.exerciseType}` : ''}`);
+        if (hasExercise) html += shareRow('Exercise', `${entry.exerciseMins} min${entry.exerciseType ? `, ${entry.exerciseType}` : ''}`, 'cat_exercise');
         if (hasMeals) {
           const filled = entry.meals.filter(m => m);
-          html += shareRow('Meals', filled.length);
+          html += shareRow('Meals', filled.length, 'cat_meals');
           filled.forEach(m => { html += `<div class="share-meals">&bull; ${m.replace(/</g, '&lt;')}</div>`; });
         }
         basicsRows.forEach(cat => { html += catRow(cat); });
@@ -3921,7 +4315,7 @@ customElements.define('urge-row', UrgeRow);
         rows.forEach(i => {
           const v = entry['skill_' + i];
           const eng = Math.floor(v / 2), helped = v % 2 === 1;
-          html += shareRow(SKILLS[i].label, SKILL_LEVELS[eng] + (helped ? ', helped' : ''));
+          html += shareRow(SKILLS[i].label, SKILL_LEVELS[eng] + (helped ? ', helped' : ''), 'skill_' + i);
         });
       }));
     }
@@ -4004,6 +4398,7 @@ customElements.define('urge-row', UrgeRow);
     html += '<div class="share-toolbar">';
     html += `<button data-share-mode="calendar"${_shareMode === 'calendar' ? ' class="active"' : ''}>calendar</button>`;
     html += `<button data-share-mode="list"${_shareMode === 'list' ? ' class="active"' : ''}>all days</button>`;
+    html += `<button data-share-mode="grid"${_shareMode === 'grid' ? ' class="active"' : ''}>grid</button>`;
     html += '</div>';
 
     html += renderShareEmotionToggles();
@@ -4014,6 +4409,8 @@ customElements.define('urge-row', UrgeRow);
       if (_shareSelectedDay && shareEntries[_shareSelectedDay]) {
         html += renderShareDayCard(shareEntries[_shareSelectedDay], _shareSelectedDay);
       }
+    } else if (_shareMode === 'grid') {
+      html += gridLegendHtml() + renderGridTable({ ...shareItemCtx(), todayKey: null });
     } else {
       dates.forEach(key => {
         html += renderShareDayCard(shareEntries[key], key);
@@ -4022,6 +4419,20 @@ customElements.define('urge-row', UrgeRow);
     html += '</div>';
 
     view.innerHTML = html;
+
+    const wrap = view.querySelector('.grid-wrap');
+    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+    view.querySelectorAll('[data-grid-item]').forEach(el => {
+      el.addEventListener('click', () => showItemCard(el.dataset.gridItem, shareItemCtx()));
+    });
+    view.querySelectorAll('[data-grid-day]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!shareEntries[el.dataset.gridDay]) return;
+        _shareSelectedDay = el.dataset.gridDay;
+        _shareMode = 'calendar';
+        renderShareView(_shareEntries);
+      });
+    });
 
     view.querySelectorAll('[data-share-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4859,6 +5270,7 @@ customElements.define('urge-row', UrgeRow);
         document.getElementById('entry-view').classList.remove('active');
         document.getElementById('session-bar').style.display = 'none';
         document.getElementById('cal-btn').style.display = 'none';
+        document.getElementById('grid-btn').style.display = 'none';
         document.getElementById('edit-btn').style.display = 'none';
         document.getElementById('share-view').classList.add('active', 'view-fade');
         _shareHidden = payload.hidden;
