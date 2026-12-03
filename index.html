@@ -599,6 +599,7 @@ body.light-mode .skill-info-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
   flex-shrink: 0;
   min-width: 65px;
 }
+.tracking-sub { font-size: 0.6rem; color: var(--text-muted); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .tracking-input-group {
   display: flex;
   align-items: center;
@@ -1733,7 +1734,7 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
       <div class="section-header">Daily <button class="section-edit" data-wizard-step="categories">edit</button></div>
       <div class="category-section" id="cat-sleep">
         <div class="tracking-row">
-          <div class="tracking-label tappable" data-item-key="cat_sleep">Sleep</div>
+          <div class="tracking-label tappable" data-item-key="cat_sleep">Sleep<div class="tracking-sub">last night</div></div>
           <div class="tracking-input-group">
             <input type="number" class="tracking-input" id="sleep-hours" min="0" max="24" step="0.5" placeholder="hours">
           </div>
@@ -2762,7 +2763,7 @@ customElements.define('urge-row', UrgeRow);
   // 'toggle' and 'rating' rows are built in buildDynamicSections().
   // Append-only: ids and field names are in stored entries and share payloads.
   const CATEGORIES = [
-    { id: 'sleep', section: 'daily', type: 'complex', label: 'Sleep', desc: 'Hours slept' },
+    { id: 'sleep', section: 'daily', type: 'complex', label: 'Sleep (last night)', desc: 'Hours slept last night' },
     { id: 'exercise', section: 'basics', type: 'complex', label: 'Exercise', desc: 'Minutes and what you did' },
     { id: 'meals', section: 'basics', type: 'complex', label: 'Meals', desc: 'List what you ate' },
     { id: 'medications', section: 'basics', type: 'toggle', field: 'tookMedications', label: 'Took medications', desc: 'Did you take your scheduled meds today?' },
@@ -4275,7 +4276,7 @@ customElements.define('urge-row', UrgeRow);
       html += '<div class="share-section-label">Daily</div>';
       dailyCategories().forEach(cat => {
         if (cat.id === 'sleep') {
-          if (hasSleep) html += shareRow('Sleep', `${entry.sleepHours} hrs`, 'cat_sleep');
+          if (hasSleep) html += shareRow('Sleep (last night)', `${entry.sleepHours} hrs`, 'cat_sleep');
         } else if (dailyRows.includes(cat)) html += catRow(cat);
       });
     }
