@@ -9,7 +9,7 @@ Live at [dbt.thisminute.org](https://dbt.thisminute.org).
 - Emotions (user-defined, 0-5 intensity, with 7-day rolling averages; ordered by emotion family, most pleasant first)
 - Parts (IFS; user-named, 0-5 how active) and schemas & modes (schema therapy; fixed list with definitions, 0-5 how active)
 - Urges (0-5 intensity, plus whether you acted on each)
-- Daily: sleep, energy, pain, overall day, therapy session, cycle, caffeine
+- Daily: sleep (hours), energy, pain, overall day, rumination, therapy session, cycle
 - Skills: everyday basics (meals, exercise, meds, water, sunlight, reaching out...) plus a catalog spanning DBT, ACT, CBT, IFS, schema therapy, CAMS, CFT and somatic approaches, each with an engagement level and whether it helped
 - Notes
 

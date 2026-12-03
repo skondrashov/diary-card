@@ -586,7 +586,6 @@ body.light-mode .skill-info-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
 }
 
 /* ─── Tracking (Body) ─── */
-.tracking-sub { font-size: 0.6rem; color: var(--text-muted); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .tracking-row {
   display: flex;
   align-items: center;
@@ -635,12 +634,6 @@ body.light-mode .skill-info-card { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
 }
 .tracking-text:focus { outline: none; border-color: var(--accent); }
 .tracking-text::placeholder, .tracking-input::placeholder { color: var(--text-muted); }
-.tracking-hint {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
 .add-meal-btn {
   background: none;
   border: 1px dashed var(--border);
@@ -1740,11 +1733,9 @@ body.light-mode .wizard-panel { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
       <div class="section-header">Daily <button class="section-edit" data-wizard-step="categories">edit</button></div>
       <div class="category-section" id="cat-sleep">
         <div class="tracking-row">
-          <div class="tracking-label tappable" data-item-key="cat_sleep">Sleep<div class="tracking-sub">last night</div></div>
+          <div class="tracking-label tappable" data-item-key="cat_sleep">Sleep</div>
           <div class="tracking-input-group">
-            <input type="number" class="tracking-input" id="sleep-hours" min="0" max="24" step="0.5" placeholder="hrs">
-            <rating-row label="" field="sleepQuality" max="5" type="intensity" small></rating-row>
-            <span class="tracking-hint">quality</span>
+            <input type="number" class="tracking-input" id="sleep-hours" min="0" max="24" step="0.5" placeholder="hours">
           </div>
         </div>
       </div>
@@ -2771,7 +2762,7 @@ customElements.define('urge-row', UrgeRow);
   // 'toggle' and 'rating' rows are built in buildDynamicSections().
   // Append-only: ids and field names are in stored entries and share payloads.
   const CATEGORIES = [
-    { id: 'sleep', section: 'daily', type: 'complex', label: 'Sleep (last night)', desc: 'Hours slept last night and how good it was' },
+    { id: 'sleep', section: 'daily', type: 'complex', label: 'Sleep', desc: 'Hours slept' },
     { id: 'exercise', section: 'basics', type: 'complex', label: 'Exercise', desc: 'Minutes and what you did' },
     { id: 'meals', section: 'basics', type: 'complex', label: 'Meals', desc: 'List what you ate' },
     { id: 'medications', section: 'basics', type: 'toggle', field: 'tookMedications', label: 'Took medications', desc: 'Did you take your scheduled meds today?' },
@@ -4003,7 +3994,7 @@ customElements.define('urge-row', UrgeRow);
 
   function catItem(cat, section, group) {
     const base = { key: 'cat_' + cat.id, label: cat.label, section, group, desc: cat.desc };
-    if (cat.id === 'sleep') return { ...base, kind: 'sleep', get: e => (e.sleepHours == null && e.sleepQuality == null) ? null : { hours: e.sleepHours ?? null, quality: e.sleepQuality ?? null } };
+    if (cat.id === 'sleep') return { ...base, kind: 'number', unit: 'hrs', get: e => e.sleepHours ?? null };
     if (cat.id === 'exercise') return { ...base, kind: 'number', unit: 'min', get: e => e.exerciseMins ?? null };
     if (cat.id === 'meals') return { ...base, kind: 'number', unit: 'meals', get: e => (e.meals && e.meals.filter(m => m).length) || null };
     return { ...base, kind: cat.type, get: e => e[cat.field] ?? null };
@@ -4103,7 +4094,6 @@ customElements.define('urge-row', UrgeRow);
         break;
       case 'toggle': cls.push(v ? 'on' : 'off'); text = v ? '\u2713' : '\u2013'; break;
       case 'skill': cls.push('sk'); if (v % 2) cls.push('helped'); text = ['a', 't', 'u', '\u2713'][Math.floor(v / 2)]; break;
-      case 'sleep': cls.push('num'); if (v.quality != null) cls.push('r', 'c' + v.quality); text = v.hours != null ? v.hours : '\u00b7'; break;
       case 'number': cls.push('num'); text = v; break;
     }
     return `<td class="${cls.join(' ')}${extra || ''}">${text}</td>`;
@@ -4191,11 +4181,8 @@ customElements.define('urge-row', UrgeRow);
         const used = vals.filter(v => Math.floor(v / 2) >= 2).length, helped = vals.filter(v => v % 2 === 1).length;
         return `Logged on ${n} of ${span}. Used or automatic on ${used}, helped on ${helped}.`;
       }
-      case 'sleep': {
-        const h = vals.filter(v => v.hours != null).map(v => v.hours), q = vals.filter(v => v.quality != null).map(v => v.quality);
-        return [h.length ? `Average ${avg(h)} hrs over ${plural(h.length, 'night')}` : '', q.length ? `quality ${avg(q)}` : ''].filter(Boolean).join(', ') + '.';
-      }
       case 'number':
+        if (item.unit === 'hrs') return `Average ${avg(vals)} hrs over ${plural(n, 'night')}.`;
         return item.unit === 'min'
           ? `Logged on ${n} of ${span}, ${vals.reduce((t, x) => t + x, 0)} min in total, ${avg(vals)} on those days.`
           : `Logged on ${n} of ${span}, ${avg(vals)} ${item.unit} on those days.`;
@@ -4283,12 +4270,12 @@ customElements.define('urge-row', UrgeRow);
     const catRow = cat => cat.type === 'rating' ? shareRatingRow(cat.label, entry[cat.field], 5, '--c' + entry[cat.field], 'cat_' + cat.id) : shareToggleRow(cat.label, entry[cat.field], 'cat_' + cat.id);
 
     const dailyRows = answered('daily');
-    const hasSleep = entry.sleepHours != null || entry.sleepQuality != null;
+    const hasSleep = entry.sleepHours != null;
     if (hasSleep || dailyRows.length) {
       html += '<div class="share-section-label">Daily</div>';
       dailyCategories().forEach(cat => {
         if (cat.id === 'sleep') {
-          if (hasSleep) html += shareRow('Sleep (last night)', `${entry.sleepHours != null ? entry.sleepHours + ' hrs' : ''}${entry.sleepQuality != null ? ` (quality ${entry.sleepQuality}/5)` : ''}`.trim(), 'cat_sleep');
+          if (hasSleep) html += shareRow('Sleep', `${entry.sleepHours} hrs`, 'cat_sleep');
         } else if (dailyRows.includes(cat)) html += catRow(cat);
       });
     }
